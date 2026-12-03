@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ako dobre naozaj spíš? | POSTELE ROYAL</title>
+<meta name="description" content="Otestuj svoj spánok za 60 sekúnd. Zisti, aký spánkový archetyp si, a získaj 8-dňový plán od neurogenetika Tomáša Eichlera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --cream: #FBF9F5;
+    --gold: #C9A961;
+    --gold-dark: #A88947;
+    --gold-soft: rgba(201, 169, 97, 0.15);
+    --text-dark: #1A1A1A;
+    --text-soft: #6B6B6B;
+    --line: rgba(201, 169, 97, 0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--cream);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Header s progress barom */
+  .header {
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-crown {
+    width: 32px;
+    height: 24px;
+  }
+
+  .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+  }
+
+  .progress-wrap {
+    flex: 1;
+    max-width: 400px;
+    margin: 0 32px;
+    display: none;
+  }
+
+  .progress-wrap.visible { display: block; }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .progress-track {
+    height: 2px;
+    background: rgba(201, 169, 97, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .back-btn {
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    padding: 8px 12px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  .back-btn:hover { opacity: 1; }
+  .back-btn.hidden { visibility: hidden; }
+
+  /* Main content area */
+  .main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+
+  .screen {
+    width: 100%;
+    max-width: 720px;
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Intro screen */
+  .intro {
+    text-align: center;
+  }
+
+  .intro-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .intro h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+
+  .intro h1 em {
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .intro p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(251, 249, 245, 0.75);
+    max-width: 520px;
+    margin: 0 auto 40px;
+  }
+
+  .intro-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    margin: 40px 0;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .intro-meta span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .intro-meta .dot {
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* Question screen */
+  .question-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .question-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(28px, 4.5vw, 44px);
+    line-height: 1.15;
+    margin-bottom: 40px;
+    letter-spacing: -0.01em;
+  }
+
+  .answers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .answer {
+    padding: 20px 24px;
+    background: rgba(251, 249, 245, 0.04);
+    border: 1px solid rgba(251, 249, 245, 0.1);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .answer:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    transform: translateX(4px);
+  }
+
+  .answer.selected {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+  }
+
+  .answer-marker {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    transition: all 0.2s;
+  }
+
+  .answer.selected .answer-marker {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* CTA Button */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 40px;
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: var(--gold-dark);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid var(--gold);
+  }
+
+  .btn-ghost:hover {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  /* Result screen */
+  .result {
+    text-align: center;
+  }
+
+  .result-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .result-archetype {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(40px, 7vw, 68px);
+    line-height: 1.05;
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .result-score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin: 40px 0;
+  }
+
+  .score-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .score-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 500;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .score-total {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .result-text {
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(251, 249, 245, 0.85);
+    max-width: 560px;
+    margin: 0 auto 40px;
+  }
+
+  /* E-mail form */
+  .email-form-wrap {
+    background: var(--cream);
+    color: var(--text-dark);
+    padding: 40px 32px;
+    margin: 40px -24px -40px;
+    max-width: 720px;
+  }
+
+  .email-form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 28px;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .email-form-sub {
+    font-size: 15px;
+    color: var(--text-soft);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  /*
+    === BREVO INTEGRÁCIA ===
+    Toto je miesto na vloženie BREVO embed formulára.
+    Po vytvorení formulára v BREVO nahraď celý blok <form>...</form> nižšie
+    presným HTML kódom z BREVO, ale zachovaj tieto skryté polia:
+      <input type="hidden" name="SLEEP_SCORE" id="brevoScore">
+      <input type="hidden" name="ARCHETYP" id="brevoArchetyp">
+    Náš JavaScript ich naplní automaticky po dokončení kvízu.
+  */
+  .brevo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .form-input {
+    flex: 1;
+    padding: 14px 16px;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    color: var(--text-dark);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--gold-dark);
+  }
+
+  .form-submit {
+    padding: 14px 24px;
+    background: var(--black);
+    color: var(--gold);
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .form-submit:hover {
+    background: #1a1a1a;
+  }
+
+  .form-disclaimer {
+    font-size: 12px;
+    color: var(--text-soft);
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+
+  .form-disclaimer a {
+    color: var(--gold-dark);
+    text-decoration: underline;
+  }
+
+  /* Thank you screen */
+  .thankyou {
+    text-align: center;
+    padding: 60px 0;
+  }
+
+  .thankyou-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 32px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .thankyou-icon svg { width: 24px; height: 24px; }
+
+  .thankyou h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .thankyou p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(251, 249, 245, 0.75);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 24px 32px;
+    border-top: 1px solid rgba(201, 169, 97, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(251, 249, 245, 0.4);
+    letter-spacing: 0.05em;
+  }
+
+  .footer a {
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 11px;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .header {
+      padding: 16px 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .progress-wrap { margin: 0; order: 3; width: 100%; }
+    .main { padding: 24px 20px; }
+    .answers { gap: 10px; }
+    .answer { padding: 16px 18px; font-size: 15px; }
+    .form-row { flex-direction: column; }
+    .email-form-wrap { margin: 32px -20px -24px; padding: 32px 20px; }
+    .intro-meta { flex-wrap: wrap; gap: 16px; }
+    .intro-meta .dot { display: none; }
+    .score-circle { width: 130px; height: 130px; }
+    .score-number { font-size: 44px; }
+    .footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <svg class="logo-crown" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 6L8 14L16 4L24 14L30 6L27 20H5L2 6Z" stroke="#C9A961" stroke-width="1.5" fill="none"/>
+        <circle cx="2" cy="6" r="1.5" fill="#C9A961"/>
+        <circle cx="16" cy="4" r="1.5" fill="#C9A961"/>
+        <circle cx="30" cy="6" r="1.5" fill="#C9A961"/>
+      </svg>
+      <span class="logo-text">POSTELE ROYAL</span>
+    </div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-info">
+        <span id="progressCurrent">Otázka 1</span>
+        <span id="progressTotal">z 8</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <button class="back-btn hidden" id="backBtn">← Späť</button>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- INTRO SCREEN -->
+    <section class="screen active" id="screenIntro">
+      <div class="intro">
+        <h1>Ako dobre naozaj spíš?</h1>
+        <p>Otestuj svoj spánok za 60 sekúnd.</p>
+        <button class="btn" onclick="startQuiz()">Začať test</button>
+      </div>
+    </section>
+
+    <!-- QUESTION SCREEN (dynamic) -->
+    <section class="screen" id="screenQuestion">
+      <div class="question-number" id="qNumber">Otázka 1 / 8</div>
+      <h2 class="question-title" id="qTitle"></h2>
+      <div class="answers" id="qAnswers"></div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section class="screen" id="screenResult">
+      <div class="result">
+        <div class="result-badge">Tvoj výsledok</div>
+        <h2 class="result-archetype" id="resultArchetype"></h2>
+
+        <div class="result-score">
+          <div class="score-circle">
+            <span class="score-number" id="resultScore">0</span>
+            <span class="score-total">z 24 bodov</span>
+          </div>
+        </div>
+
+        <p class="result-text" id="resultText"></p>
+
+        <div class="email-form-wrap">
+          <h3 class="email-form-title">Chcem sa stať kráľom svojho spánku</h3>
+          <p class="email-form-sub">Zadaj svoje meno a e-mailovú adresu. V spolupráci s neurogenetikom Tomášom Eichlerom sme si pre teba pripravili 8-dňový jednoduchý plán, vďaka ktorému sa staneš kráľom svojho spánku.</p>
+
+          <!--
+            ↓↓↓ NAHRAĎ TENTO FORMULÁR PRESNÝM EMBED KÓDOM Z BREVO ↓↓↓
+            Zachovaj len ID `brevoForm`, `brevoScore` a `brevoArchetyp` (naplní ich JS).
+          -->
+          <form class="brevo-form" id="brevoForm" onsubmit="handleFormSubmit(event)">
+            <input type="text" name="FIRSTNAME" class="form-input" placeholder="Tvoje meno" required>
+            <div class="form-row">
+              <input type="email" name="EMAIL" class="form-input" placeholder="tvoj@email.sk" required>
+              <button type="submit" class="form-submit">Získať plán</button>
+            </div>
+            <input type="hidden" name="SLEEP_SCORE" id="brevoScore" value="">
+            <input type="hidden" name="ARCHETYP" id="brevoArchetyp" value="">
+            <p class="form-disclaimer">Odoslaním súhlasíš so spracovaním osobných údajov podľa <a href="#">zásad ochrany súkromia</a>. Kedykoľvek sa môžeš odhlásiť.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- THANK YOU SCREEN -->
+    <section class="screen" id="screenThanks">
+      <div class="thankyou">
+        <div class="thankyou-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12L10 17L20 7" stroke="#C9A961" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2>Prvý e-mail už letí k tebe</h2>
+        <p>Skontroluj si inbox (alebo priečinok „Reklama"). Prvá zmena, ktorú Tomáš odporúča, sa dá vyskúšať už zajtra ráno.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>© POSTELE ROYAL · Test pripravil neurogenetik Tomáš Eichler</span>
+    <a href="https://posteleroyal.sk" target="_blank">posteleroyal.sk</a>
+  </footer>
+
+</div>
+
+<script>
+  // ==============================
+  // DÁTA KVÍZU
+  // ==============================
+  const QUESTIONS = [
+    {
+      title: "Ako sa začína tvoje ráno?",
+      answers: [
+        { text: "Otvorím okno alebo idem hneď von. Prvé svetlo chytám priamo z oblohy.", score: 3 },
+        { text: "Zapnem si v izbe svetlo alebo mám budík, ktorý simuluje východ slnka.", score: 2 },
+        { text: "Zapnem si mobil a čítam správy s tlmeným svetlom ešte pod perinou.", score: 1 },
+        { text: "Ráno? Aké svetlo? Mám blackout závesy a svetlo je zlo do desiatej.", score: 0 }
+      ]
+    },
+    {
+      title: "Koľko sa reálne za deň zahýbeš?",
+      answers: [
+        { text: "Cvičím alebo mám aktívny životný štýl. Telo cez deň zaťažím tak, že večer vypína samo.", score: 3 },
+        { text: "Snažím sa prejsť aspoň 5-6 tisíc krokov, občas idem do fitka / na jogu či pilates.", score: 2 },
+        { text: "V teplých dňoch prejdem viac, ale keď je zima, žijem medzi stoličkou a autom.", score: 1 },
+        { text: "Za deň prejdem 800 krokov. Väčšinou medzi stolom a kávovarom.", score: 0 }
+      ]
+    },
+    {
+      title: "Kedy si dávaš poslednú väčšiu porciu jedla?",
+      answers: [
+        { text: "Najneskôr 3 hodiny pred spaním, večer už len niečo ľahké alebo nič.", score: 3 },
+        { text: "Dve hodiny pred spaním sa snažím nejesť, ale občas mi to vyjde len tak-tak.", score: 2 },
+        { text: "Večerám hocikedy. Niekedy o šiestej, niekedy o desiatej, ako to práve vyjde.", score: 1 },
+        { text: "S prázdnym žalúdkom nezaspím, takže čas pre mňa nehrá žiadnu rolu.", score: 0 }
+      ]
+    },
+    {
+      title: "Aké svetlo máš v izbe hodinu pred spaním?",
+      answers: [
+        { text: "Stlmené teplé (príp. červené) svetlo alebo sviečka. Obrazovky odkladám aspoň hodinu vopred.", score: 3 },
+        { text: "Väčšinou tlmené svetlo a mobil mám v nočnom režime.", score: 2 },
+        { text: "Normálne svetlo z lampy + televízor alebo mobil bez filtra.", score: 1 },
+        { text: "Hlavné svetlo naplno a svetlo z mobilu aj v posteli.", score: 0 }
+      ]
+    },
+    {
+      title: "Aká teplota je u teba v spálni v noci?",
+      answers: [
+        { text: "16-18 stupňov, pred spaním vždy vyvetrám. Hlavu mám radšej v chlade.", score: 3 },
+        { text: "Okolo 19-20 stupňov. Občas si otvorím okno na vetračku.", score: 2 },
+        { text: "Cez 22 stupňov, občas mi je teplo. Vtedy sa odokryjem.", score: 1 },
+        { text: "24 a viac. Kúrenie ide na plno a okno neotváram, aby neťahalo.", score: 0 }
+      ]
+    },
+    {
+      title: "Ako sa dokážeš pred spaním upokojiť?",
+      answers: [
+        { text: "Mám večerný rituál. Dýchanie, čítanie alebo teplá sprcha.", score: 3 },
+        { text: "Občas si dám čaj alebo si na chvíľu čítam, keď mám plnú hlavu.", score: 2 },
+        { text: "Ako kedy. Niekedy zaspím okamžite, niekedy dve hodiny neviem prestať rozmýšľať.", score: 1 },
+        { text: "Upokojiť? Ja len ležím a čakám, kedy ma to konečne vypne. Väčšinou to trvá.", score: 0 }
+      ]
+    },
+    {
+      title: "Čo sa stane, keď máš v hlave stresujúci deň?",
+      answers: [
+        { text: "Vypíšem si ho z hlavy do denníka alebo to „predýcham\". Do postele idem už s čistou hlavou.", score: 3 },
+        { text: "Snažím sa nemyslieť na prácu. Občas mi to ide.", score: 2 },
+        { text: "Ležím, myslím na to, čo som mala urobiť a čo ma čaká zajtra.", score: 1 },
+        { text: "V posteli mi mozog beží najrýchlejšie za celý deň.", score: 0 }
+      ]
+    },
+    {
+      title: "Aký vzťah máš s mobilom v posteli?",
+      answers: [
+        { text: "V spálni ho vôbec nemám, budík je klasický. Posteľ = spánok, bez výnimiek.", score: 3 },
+        { text: "Mám ho na nočnom stolíku, ale večer ho neberiem do ruky.", score: 2 },
+        { text: "Skrolujem ešte chvíľu pred spaním, ale snažím sa to skracovať.", score: 1 },
+        { text: "Zaspávam pri Instagrame, TikToku alebo seriáli. Inak by to nešlo.", score: 0 }
+      ]
+    }
+  ];
+
+  const ARCHETYPES = {
+    king: {
+      name: "Kráľ / kráľovná spánku",
+      text: "Vládneš svojej spálni. Väčšinu vecí máš nastavených správne. Ak už riešiš len detaily, možno je čas na to jediné, čo môže tvoj spánok posunúť ešte o level vyššie. Radi ti o tom povieme viac:"
+    },
+    prince: {
+      name: "Princ / princezná spánku",
+      text: "Na dosiahnutie kráľovského spánku ti stačia už len 2-3 zmeny, aby si sa cez noc čo najviac zregeneroval. Radi ti o nich povieme viac:"
+    },
+    knight: {
+      name: "Rytier noci",
+      text: "Bojuješ o spánok každú noc a väčšinou prehrávaš. Nie je to tvoja vina, väčšinu vecí, ktoré môžeš zmeniť zo dňa na deň, ti nikto nikdy nepovedal. My ti ich prezradíme:"
+    },
+    peasant: {
+      name: "Nespiaci poddaný",
+      text: "V hlave ti stále niečo šrotuje, každý zvuk ťa vyruší, a ráno vstávaš unavenejší ako predvčerom. Neurogenetik Tomáš Eichler ti zdarma v 8 krátkych videách ukáže, čo môžeš od zajtra zmeniť tak, aby si sa konečne vyspal. Stačí sa prihlásiť:"
+    }
+  };
+
+  // ==============================
+  // STATE
+  // ==============================
+  let currentIndex = 0;
+  let answers = new Array(QUESTIONS.length).fill(null);
+
+  // ==============================
+  // DOM
+  // ==============================
+  const screens = {
+    intro: document.getElementById('screenIntro'),
+    question: document.getElementById('screenQuestion'),
+    result: document.getElementById('screenResult'),
+    thanks: document.getElementById('screenThanks')
+  };
+  const progressWrap = document.getElementById('progressWrap');
+  const progressFill = document.getElementById('progressFill');
+  const progressCurrent = document.getElementById('progressCurrent');
+  const progressTotal = document.getElementById('progressTotal');
+  const backBtn = document.getElementById('backBtn');
+  const qNumber = document.getElementById('qNumber');
+  const qTitle = document.getElementById('qTitle');
+  const qAnswers = document.getElementById('qAnswers');
+
+  // ==============================
+  // NAVIGÁCIA
+  // ==============================
+  function showScreen(name) {
+    Object.values(screens).forEach(s => s.classList.remove('active'));
+    screens[name].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function startQuiz() {
+    currentIndex = 0;
+    answers = new Array(QUESTIONS.length).fill(null);
+    progressWrap.classList.add('visible');
+    progressTotal.textContent = `z ${QUESTIONS.length}`;
+    renderQuestion();
+    showScreen('question');
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[currentIndex];
+    const markers = ['A', 'B', 'C', 'D'];
+
+    qNumber.textContent = `Otázka ${currentIndex + 1} / ${QUESTIONS.length}`;
+    qTitle.textContent = q.title;
+    progressCurrent.textContent = `Otázka ${currentIndex + 1}`;
+    progressFill.style.width = `${((currentIndex) / QUESTIONS.length) * 100}%`;
+
+    // Randomizácia poradia odpovedí (aby bodovanie nebolo zjavné)
+    const indexed = q.answers.map((a, i) => ({ ...a, originalIndex: i }));
+    // Fisher-Yates shuffle
+    const shuffled = [...indexed];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    qAnswers.innerHTML = '';
+    shuffled.forEach((a, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'answer';
+      if (answers[currentIndex] === a.score) btn.classList.add('selected');
+      btn.innerHTML = `
+        <span class="answer-marker">${markers[i]}</span>
+        <span>${a.text}</span>
+      `;
+      btn.onclick = () => selectAnswer(a.score);
+      qAnswers.appendChild(btn);
+    });
+
+    backBtn.classList.toggle('hidden', currentIndex === 0);
+  }
+
+  function selectAnswer(score) {
+    answers[currentIndex] = score;
+
+    // Vizuálny feedback
+    document.querySelectorAll('.answer').forEach(el => el.classList.remove('selected'));
+    event.currentTarget.classList.add('selected');
+
+    // Krátka pauza pre feedback, potom pokračuj
+    setTimeout(() => {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }, 350);
+  }
+
+  backBtn.onclick = () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderQuestion();
+    }
+  };
+
+  // ==============================
+  // VÝSLEDOK
+  // ==============================
+  function getArchetype(score) {
+    if (score >= 20) return { key: 'king', ...ARCHETYPES.king };
+    if (score >= 16) return { key: 'prince', ...ARCHETYPES.prince };
+    if (score >= 11) return { key: 'knight', ...ARCHETYPES.knight };
+    return { key: 'peasant', ...ARCHETYPES.peasant };
+  }
+
+  function showResult() {
+    const totalScore = answers.reduce((sum, s) => sum + (s || 0), 0);
+    const archetype = getArchetype(totalScore);
+
+    document.getElementById('resultScore').textContent = totalScore;
+    document.getElementById('resultArchetype').textContent = archetype.name;
+    document.getElementById('resultText').textContent = archetype.text;
+
+    // Naplnenie skrytých polí pre BREVO
+    document.getElementById('brevoScore').value = totalScore;
+    document.getElementById('brevoArchetyp').value = archetype.name;
+
+    // Progress na 100 %
+    progressFill.style.width = '100%';
+    progressCurrent.textContent = 'Výsledok';
+    backBtn.classList.add('hidden');
+
+    showScreen('result');
+  }
+
+  // ==============================
+  // FORMULÁR (LEN DEMO REŽIM)
+  // ==============================
+  // Keď Nika nahradí form BREVO embedom, tento handler už nebude potrebný.
+  // Ale kým je tam náš demo formulár, zobrazí thank you obrazovku bez odoslania.
+  function handleFormSubmit(event) {
+    event.preventDefault();
+
+    // TU BUDE V BUDÚCNOSTI FUNGOVAŤ BREVO SUBMIT AUTOMATICKY
+    // (BREVO má vlastný handler, ktorý zoberie hodnoty zo skrytých polí)
+
+    console.log('Demo submit:', {
+      name: event.target.FIRSTNAME.value,
+      email: event.target.EMAIL.value,
+      score: document.getElementById('brevoScore').value,
+      archetyp: document.getElementById('brevoArchetyp').value
+    });
+
+    progressWrap.classList.remove('visible');
+    showScreen('thanks');
+  }
+</script>
+
+</body>
+</html>
